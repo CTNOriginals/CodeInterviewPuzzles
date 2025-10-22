@@ -1,6 +1,6 @@
 module leetcode_submissions
 
-go 1.24.0
+go 1.25.0
 
 require (
 	github.com/TwiN/go-color v1.4.1
