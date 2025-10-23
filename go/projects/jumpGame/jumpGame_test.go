@@ -1,7 +1,7 @@
 // Tried out making a test file instead of doing it in the same file all the time,
 // i do not like this more over the other way so this will likely be the only one of its kind
 
-package projects_test
+package jumpgame_test
 
 import (
 	"fmt"

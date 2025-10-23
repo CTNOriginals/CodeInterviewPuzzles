@@ -11,5 +11,5 @@ func Track(msg string) (string, time.Time) {
 
 func Duration(msg string, start time.Time) {
 	var t = time.Since(start)
-	fmt.Printf("%s: %v\n\n", msg, t.Round(time.Microsecond))
+	fmt.Printf("%s: %v\n\n", msg, t.Round(time.Nanosecond))
 }
