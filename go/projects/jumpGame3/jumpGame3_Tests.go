@@ -42,12 +42,16 @@ type testCase struct {
 }
 
 func Test_JumpGame3() {
+	defer utils.Duration(utils.Track("Total Time"))
+
 	var tests = []testCase{
 		{[]int{0}, 0, true},
+		{[]int{0, 1}, 1, true},
 		{[]int{1, 0, 1}, 0, true},
 		{[]int{4, 2, 3, 0, 3, 1, 2}, 0, true},
 		{[]int{4, 2, 3, 0, 3, 1, 2}, 5, true},
 		{[]int{3, 0, 2, 1, 2}, 0, false},
+		{[]int{1, 1, 1}, 1, false},
 	}
 
 	for i, test := range tests {
@@ -59,5 +63,5 @@ func doTest(test testCase, index int) {
 	defer utils.Duration(utils.Track(fmt.Sprintf("TestCase %d", index)))
 
 	var result = canReach(test.Slice, test.Start)
-	fmt.Printf("%+v: %s\n", test.Slice, utils.If(result == test.Expect, color.InGreen(result), color.InRed(result)))
+	fmt.Printf("%+v (%d): %s\n", test.Slice, test.Start, utils.If(result == test.Expect, color.InGreen(result), color.InRed(result)))
 }
