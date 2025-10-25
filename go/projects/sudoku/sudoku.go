@@ -2,6 +2,7 @@ package sudoku
 
 import (
 	"fmt"
+	"time"
 )
 
 const empty byte = 46
@@ -20,6 +21,10 @@ type Cell struct {
 
 func (this Cell) String() string {
 	return string(this.Val)
+}
+
+func (this Cell) AllCells() (row Row) {
+	return append(append(*this.Row, *this.Col...), *this.Cluster...)
 }
 
 //#endregion
@@ -53,6 +58,41 @@ func (this Row) String() (str string) {
 	}
 
 	return str
+}
+
+func (this Row) Values() (row Row) {
+	for _, cell := range this {
+		if cell.Val == empty {
+			continue
+		}
+
+		row = append(row, cell)
+	}
+
+	return row
+}
+
+func (this Row) RemoveDuplicates() (row Row) {
+	var seenValues []byte
+
+	for _, cell := range this {
+		var seen bool = false
+		for _, val := range seenValues {
+			if cell.Val != val {
+				continue
+			}
+
+			seen = true
+			break
+		}
+
+		if !seen {
+			row = append(row, cell)
+			seenValues = append(seenValues, cell.Val)
+		}
+	}
+
+	return row
 }
 
 //#endregion
@@ -133,10 +173,49 @@ func (this Board) GetEmptyCells() (cells []*Cell) {
 
 //#endregion
 
+func solveBoard(board Board) {
+	var solved = true
+	var cells = board.GetEmptyCells()
+
+	for _, cell := range cells {
+		var present Row = cell.AllCells().Values().RemoveDuplicates()
+		var missing = []byte("123456789")
+
+		for _, c := range present {
+			for i, val := range missing {
+				if c.Val != val {
+					continue
+				}
+
+				missing = append(missing[0:i], missing[i+1:]...)
+			}
+		}
+		fmt.Printf("%v\n", missing)
+
+		if len(missing) == 1 {
+			cell.Val = missing[0]
+			continue
+		}
+
+		solved = false
+	}
+
+	//TODO program in unique picking
+	//> a value that is unique in its own group can be assumed to that position
+
+	if !solved {
+		BoardDiff(board)
+		time.Sleep(time.Second)
+		solveBoard(board)
+	}
+}
+
 func solveSudoku(input [][]byte) {
 	var board Board = NewBoard(input)
-	// fmt.Println(board)
-	_ = board
 
-	// var epmtyCells = board.GetEmptyCells()
+	solveBoard(board)
+
+	board.ForEachCell(func(cell *Cell) {
+		input[cell.RowI][cell.ColI] = cell.Val
+	})
 }
