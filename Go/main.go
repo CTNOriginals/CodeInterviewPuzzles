@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	jumpgame3 "leetcode_submissions/projects/jumpGame3"
+	"leetcode_submissions/projects/sudoku"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -19,7 +19,8 @@ func main() {
 	// projects.TestSubstring()
 	// projects.TestRemoveDuplicates()
 	// jumpgame.Test_JumpGame()
-	jumpgame3.Test_JumpGame3()
+	// jumpgame3.Test_JumpGame3()
+	sudoku.Test()
 
 	// go goer("foo")
 	// go goer("bar")
