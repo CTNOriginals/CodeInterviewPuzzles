@@ -68,11 +68,23 @@ var tests []testCase = []testCase{
 	},
 }
 
+/*
+..9748...
+7..6.2...
+.2.1.9...
+..7986241
+264317598
+198524367
+...863.2.
+...491..6
+...2759..
+*/
+
 var original [][]byte
 var expected [][]byte
 
 func Test() {
-	defer utils.Duration(utils.Track("Total Time"))
+	// defer utils.Duration(utils.Track("Total Time"))
 
 	for i, test := range tests {
 		var startTime = time.Now()
@@ -140,5 +152,5 @@ func BoardDiff(board Board) {
 		out[cell.RowI][cell.ColI] = cell.Val
 	})
 
-	fmt.Printf("\n%s\n", rawBoardDiff(out))
+	fmt.Printf("%s\n", rawBoardDiff(out))
 }

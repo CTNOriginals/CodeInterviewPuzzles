@@ -6,6 +6,30 @@ import (
 )
 
 const empty byte = 46
+const offset = 48
+
+type Mask uint16
+
+func (this Mask) Invert() Mask {
+	return this ^ 0b1111111111
+}
+func (this Mask) ToValues() (out []byte) {
+	out = make([]byte, 0, 9)
+
+	for d := byte(1); d <= 9; d++ {
+		if this&(1<<d) != 0 {
+			out = append(out, d+offset)
+		}
+	}
+
+	return out
+}
+
+var testCells [][2]int = [][2]int{
+	{0, 8},
+	// {4, 3},
+	// {4, 5},
+}
 
 // #region Cell
 type Cell struct {
@@ -23,8 +47,35 @@ func (this Cell) String() string {
 	return string(this.Val)
 }
 
+func (this Cell) IsTest() bool {
+	for _, pos := range testCells {
+		if this.RowI == pos[0] && this.ColI == pos[1] {
+			return true
+		}
+	}
+
+	return false
+}
+
 func (this Cell) AllCells() (row Row) {
+
 	return append(append(*this.Row, *this.Col...), *this.Cluster...)
+}
+
+func (this Cell) GetMask() Mask {
+	var values = this.AllCells().RemoveEmpty().AsUnique().AsValues()
+
+	var seen Mask = 0 // 0b0000000000
+
+	for _, d := range values {
+		seen |= 1 << (d - offset)
+	}
+
+	return seen
+}
+
+func (this Cell) GetPossibles() (out []byte) {
+	return this.GetMask().Invert().ToValues()
 }
 
 //#endregion
@@ -60,7 +111,7 @@ func (this Row) String() (str string) {
 	return str
 }
 
-func (this Row) Values() (row Row) {
+func (this Row) RemoveEmpty() (row Row) {
 	for _, cell := range this {
 		if cell.Val == empty {
 			continue
@@ -72,7 +123,17 @@ func (this Row) Values() (row Row) {
 	return row
 }
 
-func (this Row) RemoveDuplicates() (row Row) {
+func (this Row) AsValues() (out []byte) {
+	out = make([]byte, len(this))
+
+	for i, cell := range this {
+		out[i] = cell.Val
+	}
+
+	return out
+}
+
+func (this Row) AsUnique() (row Row) {
 	var seenValues []byte
 
 	for _, cell := range this {
@@ -153,6 +214,14 @@ func (this Board) String() (str string) {
 	return str
 }
 
+func (this Board) Raw() (raw []byte) {
+	for _, row := range this {
+		raw = append(raw, []byte(row.String())...)
+	}
+
+	return raw
+}
+
 func (this Board) ForEachCell(fn func(cell *Cell)) {
 	for _, row := range this {
 		for _, cell := range row {
@@ -176,24 +245,35 @@ func (this Board) GetEmptyCells() (cells []*Cell) {
 func solveBoard(board Board) {
 	var solved = true
 	var cells = board.GetEmptyCells()
+	var raw = board.Raw()
 
 	for _, cell := range cells {
-		var present Row = cell.AllCells().Values().RemoveDuplicates()
-		var missing = []byte("123456789")
-
-		for _, c := range present {
-			for i, val := range missing {
-				if c.Val != val {
-					continue
-				}
-
-				missing = append(missing[0:i], missing[i+1:]...)
-			}
+		if cell.IsTest() {
+			fmt.Printf("%d:Row: %s\n%d:Col: %s\nClust: %s\n", cell.RowI, cell.Row, cell.ColI, cell.Col, cell.Cluster)
 		}
-		fmt.Printf("%v\n", missing)
+
+		var missing []byte = cell.GetPossibles()
 
 		if len(missing) == 1 {
 			cell.Val = missing[0]
+			continue
+		}
+
+		var mask = cell.GetMask().Invert()
+
+		for _, c := range *cell.Cluster {
+			if c == cell {
+				continue
+			}
+
+			//? Filter through all the bits and flip them off if they are no unique
+			//< The result is a mask with all the unique bits for this cell compared to its cluster
+			mask = mask ^ c.GetMask().Invert()&mask
+		}
+
+		var maskVal = mask.ToValues()
+		if len(maskVal) == 1 {
+			cell.Val = maskVal[0]
 			continue
 		}
 
@@ -204,7 +284,12 @@ func solveBoard(board Board) {
 	//> a value that is unique in its own group can be assumed to that position
 
 	if !solved {
+		if string(raw) == string(board.Raw()) {
+			fmt.Printf("Board solver is stuck\n")
+			return
+		}
 		BoardDiff(board)
+		print("\n")
 		time.Sleep(time.Second)
 		solveBoard(board)
 	}

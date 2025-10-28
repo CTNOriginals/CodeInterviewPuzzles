@@ -22,6 +22,11 @@ func main() {
 	// jumpgame3.Test_JumpGame3()
 	sudoku.Test()
 
+	// var x = 0b000010110
+	// var y = 0b000010101
+
+	// fmt.Printf("  %09b\n  %09b\n\n& %09b\n| %09b\n^&%09b\n", x, y, x&y, x|y, x^y&x)
+
 	// go goer("foo")
 	// go goer("bar")
 
