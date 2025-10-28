@@ -125,7 +125,7 @@ func Test() {
 		startTime := time.Now()
 
 		ret := hasPathSum(ArrayToTree(test.Tree), test.Sum)
-		fmt.Printf("TestCase %d:\n%s\n", i, utils.If(
+		fmt.Printf("TestCase %d (%d):\n%s\n", i, test.Sum, utils.If(
 			ret == test.Expect,
 			color.InGreen(ret),
 			color.InRed(ret),
