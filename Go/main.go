@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/validanagram"
+	"leetcode_submissions/neetcode/twosum"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -23,7 +23,8 @@ func main() {
 	// sudoku.Test()
 	// pathsum.Test()
 
-	validanagram.Test()
+	// validanagram.Test()
+	twosum.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
