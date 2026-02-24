@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"leetcode_submissions/utils"
 	"slices"
+	"sort"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -19,8 +20,12 @@ type testCase struct {
 
 var tests []testCase = []testCase{
 	{
-		Input:  inputCase{},
-		Expect: expectCase{},
+		Input: inputCase{"act", "pots", "tops", "cat", "stop", "hat"},
+		Expect: expectCase{
+			[]string{"hat"},
+			[]string{"act", "cat"},
+			[]string{"stop", "pots", "tops"},
+		},
 	},
 }
 
@@ -37,12 +42,46 @@ func Test() {
 }
 
 func printResult(test testCase, index int, result expectCase, startTime time.Time) {
-	var isEqual = true
+	var isEqual = len(test.Expect) == len(result)
 
-	for i, group := range test.Expect {
-		if slices.Compare(group, result[i]) != 0 {
-			isEqual = false
-			break
+	var sumBytes = func(b []byte) int {
+		var sum = 0
+
+		for i, num := range b {
+			sum += int(num) * (len(b) - i)
+		}
+
+		return sum
+	}
+
+	var sortCase = func(list expectCase) {
+		for i := range list {
+			sort.SliceStable(list[i], func(i2, j2 int) bool {
+				var a = list[i][i2]
+				var b = list[i][j2]
+
+				return sumBytes([]byte(b))-sumBytes([]byte(a)) >= 0
+			})
+		}
+
+		sort.SliceStable(list, func(i, j int) bool {
+
+			var groupA = list[i]
+			var groupB = list[j]
+
+			return len(groupB)-len(groupA) >= 0
+		})
+	}
+
+	sortCase(test.Expect)
+	sortCase(result)
+
+	if isEqual {
+		for i, group := range test.Expect {
+			if slices.Compare(group, result[i]) != 0 {
+				isEqual = false
+				break
+			}
 		}
 	}
 
