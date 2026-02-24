@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/minstack"
+	"leetcode_submissions/neetcode/reversepolishnotation"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -31,7 +31,8 @@ func main() {
 	// validsudoku.Test()
 	// groupanagrams.Test()
 	// productofarray.Test()
-	minstack.Test()
+	// minstack.Test()
+	reversepolishnotation.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
