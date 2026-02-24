@@ -27,6 +27,21 @@ var tests []testCase = []testCase{
 			[]string{"stop", "pots", "tops"},
 		},
 	},
+	{
+		Input: inputCase{"cab", "tin", "pew", "duh", "may", "ill", "buy", "bar", "max", "doc"},
+		Expect: expectCase{
+			[]string{"doc"},
+			[]string{"max"},
+			[]string{"bar"},
+			[]string{"buy"},
+			[]string{"ill"},
+			[]string{"may"},
+			[]string{"duh"},
+			[]string{"pew"},
+			[]string{"tin"},
+			[]string{"cab"},
+		},
+	},
 }
 
 func Test() {
@@ -48,7 +63,7 @@ func printResult(test testCase, index int, result expectCase, startTime time.Tim
 		var sum = 0
 
 		for i, num := range b {
-			sum += int(num) * (len(b) - i)
+			sum += (int(num) * (int(num) - 96)) * (len(b) - i)
 		}
 
 		return sum
@@ -65,7 +80,6 @@ func printResult(test testCase, index int, result expectCase, startTime time.Tim
 		}
 
 		sort.SliceStable(list, func(i, j int) bool {
-
 			var groupA = list[i]
 			var groupB = list[j]
 
