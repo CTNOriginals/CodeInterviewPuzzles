@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/productofarray"
+	"leetcode_submissions/neetcode/minstack"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -30,7 +30,8 @@ func main() {
 	// validpalendrome.Test()
 	// validsudoku.Test()
 	// groupanagrams.Test()
-	productofarray.Test()
+	// productofarray.Test()
+	minstack.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
