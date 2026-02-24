@@ -18,6 +18,14 @@ type testCase struct {
 
 var tests []testCase = []testCase{
 	{
+		Input:  "abccba",
+		Expect: true,
+	},
+	{
+		Input:  "abcDcba",
+		Expect: true,
+	},
+	{
 		Input:  "Was it a car or a cat I saw?",
 		Expect: true,
 	},
