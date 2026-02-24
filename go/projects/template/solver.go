@@ -1,5 +1,5 @@
 package template
 
-func solver(arg any) any {
-	return arg
+func solver(arg any) bool {
+	return true
 }

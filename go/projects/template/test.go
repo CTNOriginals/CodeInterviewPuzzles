@@ -9,15 +9,16 @@ import (
 )
 
 type inputCase = []int
+type expectCase = bool
 
 type testCase struct {
 	Input  inputCase
-	Expect bool
+	Expect expectCase
 }
 
 var tests []testCase = []testCase{
 	{
-		Input:  []int{},
+		Input:  inputCase{},
 		Expect: true,
 	},
 }
@@ -34,7 +35,7 @@ func Test() {
 	}
 }
 
-func printResult(test testCase, index int, result any, startTime time.Time) {
+func printResult(test testCase, index int, result expectCase, startTime time.Time) {
 	var isEqual = result == test.Expect
 	var resultStr = utils.If(isEqual, color.InGreen(result), color.InRed(result))
 	var output = fmt.Sprintf("%d: %v %s", index, test.Input, resultStr)
