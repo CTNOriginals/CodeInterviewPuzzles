@@ -39,6 +39,7 @@ func Test() {
 		var startTime = time.Now()
 
 		var solution = &Solution2{}
+
 		var result = solution.Decode(solution.Encode(test.Input))
 
 		printResult(test, i, result, startTime)
