@@ -1,7 +1,11 @@
 package minstack
 
 import (
+	"fmt"
 	"leetcode_submissions/utils"
+	"time"
+
+	"github.com/TwiN/go-color"
 )
 
 type DataCall int
@@ -12,6 +16,13 @@ const (
 	Top
 	Min
 )
+
+var calls = []string{
+	"Push",
+	"Pop",
+	"Top",
+	"Min",
+}
 
 type testCase struct {
 	Call   DataCall
@@ -32,19 +43,32 @@ var tests = []testCase{
 func Test() {
 	defer utils.Duration(utils.Track("Total Time"))
 
-	// for i, test := range tests {
-	// 	var startTime = time.Now()
+	var stack = Constructor()
 
-	// 	// var result = solver(test.Input)
+	for i, test := range tests {
+		var startTime = time.Now()
+		var result = -1
 
-	// 	// printResult(test, i, result, startTime)
-	// }
+		switch test.Call {
+		case Push:
+			stack.Push(test.Val)
+		case Pop:
+			stack.Pop()
+		case Top:
+			result = stack.Top()
+		case Min:
+			result = stack.GetMin()
+		}
+
+		// fmt.Printf("%v\n%v\n", stack.Stack, stack.Min)
+		printResult(test, i, result, startTime)
+	}
 }
 
-// func printResult(test testCase, index int, result int, startTime time.Time) {
-// 	var isEqual = result == test.Expect
-// 	var resultStr = utils.If(isEqual, color.InGreen(result), color.InRed(result))
-// 	var output = fmt.Sprintf("%d: %v %s", index, test.Input, resultStr)
+func printResult(test testCase, index int, result int, startTime time.Time) {
+	var isEqual = result == test.Expect
+	var resultStr = utils.If(isEqual, color.InGreen(result), color.InRed(result))
+	var output = fmt.Sprintf("%d: %s %v %s", index, calls[test.Call], test.Expect, resultStr)
 
-// 	utils.Duration(output, startTime)
-// }
+	utils.Duration(output, startTime)
+}
