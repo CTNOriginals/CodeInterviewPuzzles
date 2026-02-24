@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/validsudoku"
+	"leetcode_submissions/neetcode/groupanagrams"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -28,7 +28,8 @@ func main() {
 	// topkelements.Test()
 	// encodedecode.Test()
 	// validpalendrome.Test()
-	validsudoku.Test()
+	// validsudoku.Test()
+	groupanagrams.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
