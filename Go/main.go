@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/validpalendrome"
+	"leetcode_submissions/neetcode/validsudoku"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -27,7 +27,8 @@ func main() {
 	// twosum.Test()
 	// topkelements.Test()
 	// encodedecode.Test()
-	validpalendrome.Test()
+	// validpalendrome.Test()
+	validsudoku.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
