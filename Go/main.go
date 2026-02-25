@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/binarysearch"
+	"leetcode_submissions/neetcode/minrotatedarray"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -33,7 +33,8 @@ func main() {
 	// productofarray.Test()
 	// minstack.Test()
 	// reversepolishnotation.Test()
-	binarysearch.Test()
+	// binarysearch.Test()
+	minrotatedarray.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
