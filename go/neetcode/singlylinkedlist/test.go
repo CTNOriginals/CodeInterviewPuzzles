@@ -39,7 +39,7 @@ var tests = [][]testCase{
 		{Call: Tail, Val: 2, Expect: nil},
 		{Call: Head, Val: 0, Expect: nil},
 		{Call: Remove, Val: 1, Expect: true},
-		{Call: Values, Val: 1, Expect: []int{0, 2}},
+		{Call: Values, Val: 0, Expect: []int{0, 2}},
 	},
 	{
 		{Call: Head, Val: 1, Expect: nil},
@@ -71,7 +71,7 @@ func Test() {
 				result = list.GetValues()
 			}
 
-			fmt.Printf("%v\n", list)
+			fmt.Printf("%v\n", list.GetValues())
 
 			// fmt.Printf("%v\n%v\n", stack.Stack, stack.Min)
 			printResult(data, i, result, startTime)

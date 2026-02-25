@@ -1,42 +1,109 @@
 package singlylinkedlist
 
-type LinkedList []int
+type Node struct {
+	Val  int
+	Next *Node
+}
+
+func NewNode(val int) *Node {
+	return &Node{
+		Val: val,
+	}
+}
+
+type LinkedList struct {
+	Head   *Node
+	Length int
+}
 
 func NewLinkedList() *LinkedList {
-	var list = make(LinkedList, 0)
-	return &list
+	return &LinkedList{}
 }
 
-func (ll LinkedList) validIndex(index int) bool {
-	return index > len(ll)-1
+func (this *LinkedList) validIndex(index int) bool {
+	return index > this.Length-1
 }
 
-func (ll LinkedList) Get(index int) int {
-	if ll.validIndex(index) {
+func (this *LinkedList) getNode(index int) *Node {
+	if this.validIndex(index) {
+		return nil
+	}
+
+	var node = this.Head
+	for range index {
+		node = node.Next
+	}
+
+	return node
+}
+
+func (this *LinkedList) Get(index int) int {
+	if this.validIndex(index) {
 		return -1
 	}
 
-	return ll[index]
+	return this.getNode(index).Val
 }
 
-func (ll *LinkedList) InsertHead(val int) {
-	*ll = append([]int{val}, *ll...)
+func (this *LinkedList) InsertHead(val int) {
+	if this.Head == nil {
+		this.Head = NewNode(val)
+		this.Length += 1
+		return
+	}
+
+	var node = NewNode(val)
+
+	node.Next = this.Head
+	this.Head = node
+
+	this.Length += 1
 }
 
-func (ll *LinkedList) InsertTail(val int) {
-	*ll = append(*ll, val)
+func (this *LinkedList) InsertTail(val int) {
+	var node = NewNode(val)
+
+	if this.Length == 0 {
+		this.Head = node
+		this.Length += 1
+		return
+	}
+
+	var tail = this.getNode(this.Length - 1)
+
+	tail.Next = node
+
+	this.Length += 1
 }
 
-func (ll *LinkedList) Remove(index int) bool {
-	if ll.validIndex(index) {
+func (this *LinkedList) Remove(index int) bool {
+	if this.validIndex(index) {
 		return false
 	}
 
-	*ll = append((*ll)[:index], (*ll)[index+1:]...)
+	if index == 0 {
+		this.Head = this.Head.Next
+	} else {
+		var node = this.getNode(index - 1)
+
+		if index == this.Length-1 {
+			node.Next = nil
+		} else {
+			node.Next = node.Next.Next
+		}
+	}
+
+	this.Length -= 1
 
 	return true
 }
 
-func (ll *LinkedList) GetValues() []int {
-	return *ll
+func (this *LinkedList) GetValues() []int {
+	var values = make([]int, this.Length)
+
+	for i := range this.Length {
+		values[i] = this.Get(i)
+	}
+
+	return values
 }
