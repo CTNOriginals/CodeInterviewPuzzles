@@ -41,6 +41,13 @@ var tests []testCase = []testCase{
 		},
 		Expect: -1,
 	},
+	{
+		Input: inputCase{
+			Nums:   []int{-1, 0, 3, 5, 9, 12},
+			Target: 9,
+		},
+		Expect: 4,
+	},
 }
 
 func Test() {

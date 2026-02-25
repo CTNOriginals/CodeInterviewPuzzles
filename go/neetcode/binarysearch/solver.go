@@ -3,38 +3,23 @@ package binarysearch
 import "fmt"
 
 func search(nums []int, target int) int {
-	var channel = make(chan int, 1)
+	var lo = 0
+	var hi = len(nums)
 
-	go searcher(channel, nums, 0, target)
+	for lo < hi {
+		var mid = (lo + hi) / 2
+		fmt.Printf("%d : %d : %d = %d\n", lo, mid, hi, nums[mid])
 
-	var msg int
-	// done:
-	for range len(nums) {
-		msg = <-channel
-		fmt.Printf("msg: %v\n", msg)
+		if nums[mid] == target {
+			return mid
+		}
 
-		switch msg {
-		case -1:
-			continue
-		default:
-			return msg
+		if nums[mid] > target {
+			hi = mid
+		} else {
+			lo = mid + 1
 		}
 	}
 
 	return -1
-}
-
-func searcher(channel chan int, nums []int, i int, target int) {
-	if i == len(nums) {
-		return
-	}
-
-	go searcher(channel, nums, i+1, target)
-
-	if nums[i] == target {
-		channel <- i
-		return
-	}
-
-	channel <- -1
 }
