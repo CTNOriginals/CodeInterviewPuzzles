@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/minrotatedarray"
+	"leetcode_submissions/neetcode/singlylinkedlist"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -34,7 +34,8 @@ func main() {
 	// minstack.Test()
 	// reversepolishnotation.Test()
 	// binarysearch.Test()
-	minrotatedarray.Test()
+	// minrotatedarray.Test()
+	singlylinkedlist.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
