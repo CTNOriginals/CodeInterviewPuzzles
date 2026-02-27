@@ -1,6 +1,8 @@
 package encodedecode
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type Solution struct {
 	Del rune
@@ -17,23 +19,21 @@ func (s *Solution) Encode(strs []string) string {
 		}
 	}
 
+	// return fmt.Sprintf("%d%s%s", len(strs), string(s.Del), string(enc))
 	return string(enc)
 }
 
 func (s *Solution) Decode(encoded string) []string {
-	var enc = []byte(encoded)
-	fmt.Printf("%v = %s\n", enc, enc)
-	if len(enc) <= 1 {
-		return []string{""}
-	}
+	var enc = []rune(encoded)
+	fmt.Printf("%v = %s\n", enc, string(enc))
 
 	var dec = []string{}
-	var stream = []byte{}
+	var stream = []rune{}
 
 	for i, char := range enc {
-		if char == byte(s.Del) {
+		if char == rune(s.Del) {
 			dec = append(dec, string(stream))
-			stream = []byte{}
+			stream = []rune{}
 			continue
 		}
 

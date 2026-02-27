@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/singlylinkedlist"
+	"leetcode_submissions/neetcode/encodedecode"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -26,7 +26,7 @@ func main() {
 	// validanagram.Test()
 	// twosum.Test()
 	// topkelements.Test()
-	// encodedecode.Test()
+	encodedecode.Test()
 	// validpalendrome.Test()
 	// validsudoku.Test()
 	// groupanagrams.Test()
@@ -35,7 +35,7 @@ func main() {
 	// reversepolishnotation.Test()
 	// binarysearch.Test()
 	// minrotatedarray.Test()
-	singlylinkedlist.Test()
+	// singlylinkedlist.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101

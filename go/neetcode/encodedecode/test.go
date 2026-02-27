@@ -30,6 +30,10 @@ var tests []testCase = []testCase{
 		Input:  inputCase{"", ""},
 		Expect: expectCase{"", ""},
 	},
+	{
+		Input:  inputCase{},
+		Expect: expectCase{},
+	},
 }
 
 func Test() {
@@ -38,7 +42,7 @@ func Test() {
 	for i, test := range tests {
 		var startTime = time.Now()
 
-		var solution = &Solution2{}
+		var solution = &SolutionSimple{}
 
 		var result = solution.Decode(solution.Encode(test.Input))
 
@@ -51,5 +55,5 @@ func printResult(test testCase, index int, result expectCase, startTime time.Tim
 	var resultStr = utils.If(isEqual, color.InGreen(result), color.InRed(result))
 	var output = fmt.Sprintf("%d: %v %s", index, test.Input, resultStr)
 
-	utils.Duration(output, startTime)
+	utils.Duration(output, startTime, "\n")
 }
