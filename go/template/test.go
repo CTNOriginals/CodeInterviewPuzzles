@@ -40,5 +40,5 @@ func printResult(test testCase, index int, result expectCase, startTime time.Tim
 	var resultStr = utils.If(isEqual, color.InGreen(result), color.InRed(result))
 	var output = fmt.Sprintf("%d: %v (%v) %s", index, test.Input, test.Expect, resultStr)
 
-	utils.Duration(output, startTime)
+	utils.Duration(output, startTime, "\n")
 }
