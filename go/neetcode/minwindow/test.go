@@ -22,10 +22,10 @@ type testCase struct {
 var tests []testCase = []testCase{
 	{
 		Input: inputCase{
-			Str: "OUZODYXAZV",
-			Sub: "XYZ",
+			Str: "ABCDEFG",
+			Sub: "BFD",
 		},
-		Expect: "YXAZ",
+		Expect: "BCDEF",
 	},
 	{
 		Input: inputCase{
@@ -40,6 +40,41 @@ var tests []testCase = []testCase{
 			Sub: "xy",
 		},
 		Expect: "",
+	},
+	{
+		Input: inputCase{
+			Str: "OUZODYXAZV",
+			Sub: "XYZ",
+		},
+		Expect: "YXAZ",
+	},
+	{
+		Input: inputCase{
+			Str: "abc",
+			Sub: "c",
+		},
+		Expect: "c",
+	},
+	{
+		Input: inputCase{
+			Str: "a",
+			Sub: "a",
+		},
+		Expect: "a",
+	},
+	{
+		Input: inputCase{
+			Str: "a",
+			Sub: "aa",
+		},
+		Expect: "",
+	},
+	{
+		Input: inputCase{
+			Str: "ab",
+			Sub: "a",
+		},
+		Expect: "a",
 	},
 }
 
