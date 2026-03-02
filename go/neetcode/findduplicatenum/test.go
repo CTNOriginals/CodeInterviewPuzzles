@@ -9,7 +9,7 @@ import (
 )
 
 type inputCase = []int
-type expectCase = bool
+type expectCase = int
 
 type testCase struct {
 	Input  inputCase
@@ -18,8 +18,12 @@ type testCase struct {
 
 var tests []testCase = []testCase{
 	{
-		Input:  inputCase{},
-		Expect: true,
+		Input:  inputCase{1, 2, 3, 2, 2},
+		Expect: 2,
+	},
+	{
+		Input:  inputCase{1, 2, 3, 4, 4},
+		Expect: 4,
 	},
 }
 
@@ -29,7 +33,7 @@ func Test() {
 	for i, test := range tests {
 		var startTime = time.Now()
 
-		var result = solver(test.Input)
+		var result = findDuplicate(test.Input)
 
 		printResult(test, i, result, startTime)
 	}

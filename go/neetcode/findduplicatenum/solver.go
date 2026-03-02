@@ -1,5 +1,5 @@
 package findduplicatenum
 
-func solver(arg any) bool {
-	return true
+func findDuplicate(nums []int) int {
+	return 0
 }
