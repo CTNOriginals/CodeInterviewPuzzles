@@ -1,15 +1,23 @@
 package findduplicatenum
 
 func findDuplicate(nums []int) int {
-	var m = map[int]int{}
+	var slow int
+	var fast int
 
-	for i, num := range nums {
-		if _, exists := m[num]; exists {
-			return num
+	for {
+		slow = nums[slow]
+		fast = nums[fast]
+		fast = nums[fast]
+
+		if slow == fast {
+			slow = 0
+
+			for slow != fast {
+				slow = nums[slow]
+				fast = nums[fast]
+			}
+
+			return slow
 		}
-
-		m[num] = i
 	}
-
-	return 0
 }
