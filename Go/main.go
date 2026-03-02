@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/neetcode/minwindow"
+	"leetcode_submissions/neetcode/findduplicatenum"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -36,7 +36,8 @@ func main() {
 	// binarysearch.Test()
 	// minrotatedarray.Test()
 	// singlylinkedlist.Test()
-	minwindow.Test()
+	// minwindow.Test()
+	findduplicatenum.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
