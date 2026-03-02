@@ -25,6 +25,14 @@ var tests []testCase = []testCase{
 		Input:  inputCase{1, 2, 3, 4, 4},
 		Expect: 4,
 	},
+	{
+		Input:  inputCase{1, 3, 4, 2, 2},
+		Expect: 2,
+	},
+	{
+		Input:  inputCase{1, 2, 3, 4, 5, 6, 7, 8, 9, 8, 10},
+		Expect: 8,
+	},
 }
 
 func Test() {
