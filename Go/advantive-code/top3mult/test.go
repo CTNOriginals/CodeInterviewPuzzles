@@ -9,7 +9,7 @@ import (
 )
 
 type inputCase = []int
-type expectCase = bool
+type expectCase = int
 
 type testCase struct {
 	Input  inputCase
@@ -18,8 +18,20 @@ type testCase struct {
 
 var tests []testCase = []testCase{
 	{
-		Input:  inputCase{},
-		Expect: true,
+		Input:  inputCase{1, 2, 3},
+		Expect: 1 * 2 * 3,
+	},
+	{
+		Input:  inputCase{1, 1, 2, 2, 3, 3, 4, 5, 6},
+		Expect: 1 * 2 * 3,
+	},
+	{
+		Input:  inputCase{1, 2, 2, 3, 3, 3, 4, 4, 4, 4},
+		Expect: 4 * 3 * 2,
+	},
+	{
+		Input:  inputCase(data),
+		Expect: 0,
 	},
 }
 
