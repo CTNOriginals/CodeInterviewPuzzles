@@ -29,6 +29,10 @@ var tests []testCase = []testCase{
 		Input:  "vvvvvv",
 		Expect: 35,
 	},
+	{
+		Input:  data,
+		Expect: 418,
+	},
 }
 
 func Test() {
