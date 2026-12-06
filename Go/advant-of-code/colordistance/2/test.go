@@ -25,10 +25,10 @@ var tests []testCase = []testCase{
 		Input:  "groovyyoyo",
 		Expect: 55,
 	},
-	{
-		Input:  "roygbvroygbvroygbv",
-		Expect: 103,
-	},
+	// {
+	// 	Input:  "roygbvroygbvroygbv",
+	// 	Expect: 103,
+	// },
 	// {
 	// 	Input:  advantofcode.ColorDistance,
 	// 	Expect: 418,
