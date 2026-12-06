@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/advant-of-code/top3multP2"
+	"leetcode_submissions/advant-of-code/colordistance"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -40,7 +40,8 @@ func main() {
 	// findduplicatenum.Test()
 
 	// top3mult.Test()
-	top3multP2.Test()
+	// top3multP2.Test()
+	colordistance.Test()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
