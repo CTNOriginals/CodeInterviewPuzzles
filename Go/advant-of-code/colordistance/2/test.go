@@ -18,19 +18,19 @@ type testCase struct {
 
 var tests []testCase = []testCase{
 	{
-		Input:  "roygbv",
-		Expect: 11,
+		Input:  "vrvbvg",
+		Expect: 33,
 	},
 	{
-		Input:  "vbgyor",
-		Expect: 30,
+		Input:  "groovyyoyo",
+		Expect: 55,
 	},
 	{
-		Input:  "vvvvvv",
-		Expect: 35,
+		Input:  "roygbvroygbvroygbv",
+		Expect: 103,
 	},
 	// {
-	// 	Input:  colordistance.Data,
+	// 	Input:  advantofcode.ColorDistance,
 	// 	Expect: 418,
 	// },
 }

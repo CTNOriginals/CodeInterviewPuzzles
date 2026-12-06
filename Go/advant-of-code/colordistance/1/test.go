@@ -30,12 +30,12 @@ var tests []testCase = []testCase{
 		Expect: 35,
 	},
 	// {
-	// 	Input:  colordistance.Data,
+	// 	Input:  advantofcode.ColorDistance,
 	// 	Expect: 418,
 	// },
 }
 
-func Test(data ...inputCase) {
+func Test() {
 	defer utils.Duration(utils.Track("Total Time"))
 
 	for i, test := range tests {

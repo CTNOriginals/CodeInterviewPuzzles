@@ -41,7 +41,8 @@ func main() {
 
 	// top3mult.Test()
 	// top3multP2.Test()
-	colordistance.PartOne()
+	// colordistance.PartOne()
+	colordistance.PartTwo()
 
 	// var x = 0b000010110
 	// var y = 0b000010101
