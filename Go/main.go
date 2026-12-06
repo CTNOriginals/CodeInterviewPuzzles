@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/advantive-code/top3multP2"
+	"leetcode_submissions/advant-of-code/top3multP2"
 	"time"
 
 	"github.com/TwiN/go-color"
