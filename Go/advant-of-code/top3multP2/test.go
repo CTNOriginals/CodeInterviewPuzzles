@@ -29,10 +29,10 @@ var tests []testCase = []testCase{
 		Input:  inputCase{1, 2, 2, 3, 3, 3, 4, 4, 4, 4},
 		Expect: 1 * 2 * 3,
 	},
-	// {
-	// 	Input:  inputCase(data),
-	// 	Expect: 0,
-	// },
+	{
+		Input:  inputCase(data),
+		Expect: 0,
+	},
 }
 
 func Test() {
