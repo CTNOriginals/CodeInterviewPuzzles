@@ -1,4 +1,4 @@
-package colordistance
+package p2
 
 import (
 	"fmt"
@@ -29,10 +29,10 @@ var tests []testCase = []testCase{
 		Input:  "vvvvvv",
 		Expect: 35,
 	},
-	{
-		Input:  data,
-		Expect: 418,
-	},
+	// {
+	// 	Input:  colordistance.Data,
+	// 	Expect: 418,
+	// },
 }
 
 func Test() {

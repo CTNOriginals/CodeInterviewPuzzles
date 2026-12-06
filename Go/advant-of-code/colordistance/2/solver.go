@@ -1,4 +1,4 @@
-package colordistance
+package p2
 
 import "fmt"
 
