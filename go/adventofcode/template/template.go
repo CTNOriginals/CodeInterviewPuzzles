@@ -1,7 +1,7 @@
 package template
 
 import (
-	adventofcode "leetcode_submissions/adventofcode"
+	"leetcode_submissions/adventofcode"
 	"leetcode_submissions/adventofcode/template/p1"
 	"leetcode_submissions/adventofcode/template/p2"
 )
@@ -18,4 +18,13 @@ func Test(part adventofcode.Part) {
 }
 func Solve(part adventofcode.Part) {
 	adventofcode.Solve(solvers[part], data)
+}
+
+func init() {
+	adventofcode.Entries = append(adventofcode.Entries, adventofcode.Entry{
+		Name:  "template",
+		Test:  Test,
+		Cases: tests,
+		Solve: Solve,
+	})
 }

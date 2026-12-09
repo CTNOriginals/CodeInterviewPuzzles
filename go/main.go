@@ -2,7 +2,8 @@ package main
 
 import (
 	"fmt"
-	"leetcode_submissions/adventofcode/day2"
+	"leetcode_submissions/adventofcode"
+	"os"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -12,6 +13,10 @@ var done = 0
 
 func main() {
 	fmt.Printf("\n---- Start %s ----\n", color.Colorize(color.Green, time.Now().Format(time.TimeOnly)))
+
+	var args = os.Args[1:]
+
+	adventofcode.ParseArgs(args)
 
 	// projects.TestXor()
 	// projects.TestAlternatingBits()
@@ -41,7 +46,7 @@ func main() {
 
 	// top3mult.Test()
 	// top3multP2.Test()
-	day2.PartOne()
+	// day2.PartOne()
 	// colordistance.PartTwo()
 
 	// var x = 0b000010110
