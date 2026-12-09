@@ -1,5 +1,5 @@
 package p1
 
-func Solve(sequence string) int {
+func Solve(input string) int {
 	return 0
 }
