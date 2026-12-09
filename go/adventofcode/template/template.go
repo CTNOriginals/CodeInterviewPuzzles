@@ -6,8 +6,6 @@ import (
 	"leetcode_submissions/adventofcode/template/p2"
 )
 
-var data = adventofcode.Template
-
 var solvers = adventofcode.PartSolver{
 	adventofcode.P1: p1.Solve,
 	adventofcode.P2: p2.Solve,
