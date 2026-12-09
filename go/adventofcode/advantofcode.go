@@ -1,4 +1,4 @@
-package advantofcode
+package adventofcode
 
 type Part int
 

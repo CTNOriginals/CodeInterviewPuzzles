@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	colordistance "leetcode_submissions/advant-of-code/day2"
+	"leetcode_submissions/adventofcode/day2"
 	"time"
 
 	"github.com/TwiN/go-color"
@@ -41,7 +41,7 @@ func main() {
 
 	// top3mult.Test()
 	// top3multP2.Test()
-	colordistance.PartOne()
+	day2.PartOne()
 	// colordistance.PartTwo()
 
 	// var x = 0b000010110
