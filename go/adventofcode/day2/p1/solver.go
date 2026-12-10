@@ -16,15 +16,10 @@ const (
 func (this Waypoint) distance(target Waypoint) int {
 	var a = int(this)
 	var b = int(target)
-	var dist int
+	var dist int = b - a
 
-	switch {
-	case a == b:
-		dist = 6
-	case a < b:
-		dist = b - a
-	case a > b:
-		dist = 6 - a + b
+	if a >= b {
+		dist += 6
 	}
 
 	return dist
