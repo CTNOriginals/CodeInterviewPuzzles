@@ -30,21 +30,23 @@ var tests = adventofcode.TestParts{
 			Expect:   1,
 			Stringer: inputStringer,
 		},
-		// 		{
-		// 			Input: `#..#
-		// .##.
-		// .##.
-		// #..#`,
-		// 			Expect: 2,
-		// 		},
-		// 		{
-		// 			Input: `#.#.#
-		// .....
-		// #.#.#
-		// .....
-		// #.#.#`,
-		// 			Expect: 5,
-		// 		},
+		{
+			Input: `#..#
+.##.
+.##.
+#..#`,
+			Expect:   2,
+			Stringer: inputStringer,
+		},
+		{
+			Input: `#.#.#
+.....
+#.#.#
+.....
+#.#.#`,
+			Expect:   5,
+			Stringer: inputStringer,
+		},
 		// 		{
 		// 			Input: `
 		// #####
