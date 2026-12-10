@@ -5,9 +5,11 @@ import (
 	"strings"
 )
 
+type Object = rune
+
 const (
-	Tree   rune = '#'
-	Ground rune = '.'
+	Tree   Object = '#'
+	Ground Object = '.'
 )
 
 type Coord struct {
@@ -22,6 +24,10 @@ func (this Coord) asArray() []int {
 func (this Coord) isValid() bool {
 	return this.X > -1 && this.Y > -1
 }
+func (this Coord) get(grid Grid) Object {
+	return grid[this.X][this.Y]
+}
+
 func (this Coord) String() string {
 	var builder = strings.Builder{}
 
@@ -94,7 +100,7 @@ func Solve(input string) int {
 			// fmt.Printf("tr: %s\n", tr)
 			var bl = nextInColumn(grid, Coord{x, y})
 			// fmt.Printf("bl: %s\n", bl)
-			var br = nextInColumn(grid, Coord{x, tr.Y})
+			var br = Coord{bl.X, tr.Y}
 			// fmt.Printf("br: %s\n\n", br)
 
 			if !(tr.isValid() && bl.isValid() && br.isValid()) {
@@ -102,7 +108,7 @@ func Solve(input string) int {
 			}
 
 			squares += 1
-			fmt.Printf("%s|%s\n%s|%s\n\n", tl, tr, bl, br)
+			fmt.Printf("%s|%s\n%s|%s = %v\n\n", tl, tr, bl, br, string([]rune{tl.get(grid), tr.get(grid), bl.get(grid), br.get(grid)}))
 		}
 	}
 
