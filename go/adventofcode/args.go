@@ -1,7 +1,6 @@
 package adventofcode
 
 import (
-	"fmt"
 	"slices"
 )
 
@@ -59,7 +58,7 @@ func ParseArgs(args []string) {
 	}
 
 	for _, entry := range Entries {
-		fmt.Printf("Entry %s:\n", entry.Name)
+		// fmt.Printf("Entry %s:\n", entry.Name)
 
 		if args[0] != entry.Name {
 			continue
