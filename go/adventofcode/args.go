@@ -30,7 +30,7 @@ func ParseArgs(args []string) {
 		if solveFlag == 0 {
 			args = args[1:]
 		} else {
-			args = append(args[solveFlag-1:], args[:solveFlag]...)
+			args = append(args[:solveFlag], args[solveFlag+1:]...)
 		}
 	}
 
@@ -90,7 +90,7 @@ func ParseArgs(args []string) {
 
 		for _, part := range parts {
 			if solve {
-				entry.Test(part)
+				entry.Solve(part)
 			} else {
 				entry.Test(part)
 			}

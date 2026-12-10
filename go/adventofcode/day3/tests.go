@@ -47,15 +47,15 @@ var tests = adventofcode.TestParts{
 			Expect:   5,
 			Stringer: inputStringer,
 		},
-		// 		{
-		// 			Input: `
-		// #####
-		// #####
-		// #####
-		// #####
-		// #####`,
-		// 			Expect: 30,
-		// 		},
+		{
+			Input: `#####
+#####
+#####
+#####
+#####`,
+			Expect:   30,
+			Stringer: inputStringer,
+		},
 	},
 	adventofcode.P2: []adventofcode.TestCase{
 		{

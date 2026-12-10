@@ -1,6 +1,7 @@
 package day3
 
 import (
+	"fmt"
 	"leetcode_submissions/adventofcode"
 	"leetcode_submissions/adventofcode/day3/p1"
 	"leetcode_submissions/adventofcode/day3/p2"
@@ -15,6 +16,7 @@ func Test(part adventofcode.Part) {
 	adventofcode.Test(solvers[part], tests[part])
 }
 func Solve(part adventofcode.Part) {
+	fmt.Printf("Solving Part %d:\n", part)
 	adventofcode.Solve(solvers[part], data)
 }
 
