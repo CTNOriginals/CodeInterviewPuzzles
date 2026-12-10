@@ -1,21 +1,29 @@
 package p1
 
-import (
-	"strings"
-)
-
-type Object = rune
+import "strings"
 
 const (
-	Ground Object = '.'
-	Tree   Object = '#'
+	Tree   rune = '#'
+	Ground rune = '.'
 )
 
-type Row []rune
+type Row = []rune
+type Grid = []Row
 
-func (this Row) nextTree(start int) int {
-	for i := start; i < len(this); i++ {
-		if this[i] == Tree {
+func getGrid(input string) Grid {
+	var lines = strings.Split(input, "\n")
+	var grid = make([][]rune, len(lines))
+
+	for i, row := range lines {
+		grid[i] = []rune(row)
+	}
+
+	return grid
+}
+
+func findNextTree(row Row, start int) int {
+	for i := start; i < len(row); i++ {
+		if row[i] == Tree {
 			return i
 		}
 	}
@@ -23,54 +31,22 @@ func (this Row) nextTree(start int) int {
 	return -1
 }
 
-type Grid []Row
-
-// func (this Grid) get(x int, y int) string {
-// 	return string(this[x][y])
-// }
-
-// Returns the index of the next tree in the current row.
-// or -1 if there is none.
-func (this Grid) getTreesInLine(x, y int) (int, int) {
-	var coords = make([]int, 2)
-
-	for i := x; i < len(this[x]); i++ {
-	}
-
-	return coords[0], coords[1]
-}
-
-func (this Grid) forEach(fn func(x int, y int, row Row, cell rune)) {
-	for x := range this {
-		for y, cell := range this[x] {
-			fn(x, y, this[x], cell)
-		}
-	}
-}
-
 func Solve(input string) int {
-	var lines = strings.Split(input, "\n")
-	var grid Grid = make(Grid, len(lines))
+	var grid = getGrid(input)
+	var squares = 0
 
-	for x := range lines {
-		grid[x] = make(Row, len(lines[x]))
+	for x, row := range grid {
+		for y, char := range grid[x] {
+			if char != Tree {
+				continue
+			}
 
-		for y, char := range lines[x] {
-			grid[x][y] = char
+			var next = findNextTree(row, y)
+			if next > -1 {
+
+			}
 		}
 	}
 
-	grid.forEach(func(x, y int, row Row, cell rune) {
-		if cell != Tree {
-			return
-		}
-
-		// var pos = x
-
-		// for pos = row.nextTree(pos); pos > -1; {
-
-		// }
-	})
-
-	return 1
+	return squares
 }
