@@ -2,7 +2,6 @@ package p1
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 )
 
@@ -21,24 +20,24 @@ func (this Coord) asArray() []int {
 }
 
 func (this Coord) isValid() bool {
-	return slices.Contains(this.asArray(), -1)
+	return this.X > -1 && this.Y > -1
 }
 func (this Coord) String() string {
 	var builder = strings.Builder{}
-	builder.WriteRune('[')
 
-	if this.X >= 0 {
-		builder.WriteRune(' ')
+	if this.X < 0 {
+		builder.WriteRune('x')
+	} else {
+		fmt.Fprintf(&builder, "%d", this.X)
 	}
-	fmt.Fprintf(&builder, "%d", this.X)
-	builder.WriteRune(' ')
 
-	if this.Y >= 0 {
-		builder.WriteRune(' ')
+	builder.WriteRune('.')
+
+	if this.Y < 0 {
+		builder.WriteRune('x')
+	} else {
+		fmt.Fprintf(&builder, "%d", this.Y)
 	}
-	fmt.Fprintf(&builder, "%d", this.Y)
-
-	builder.WriteRune(']')
 
 	return builder.String()
 }
@@ -68,6 +67,9 @@ func nextInRow(grid Grid, pos Coord) Coord {
 }
 func nextInColumn(grid Grid, pos Coord) Coord {
 	for i := pos.X + 1; i < len(grid); i++ {
+		if i < 0 || pos.Y < 0 {
+			break
+		}
 		if grid[i][pos.Y] == Tree {
 			return Coord{i, pos.Y}
 		}
@@ -80,24 +82,27 @@ func Solve(input string) int {
 	var grid = getGrid(input)
 	var squares = 0
 
-	for x, _ := range grid {
+	for x := range grid {
 		for y, char := range grid[x] {
 			if char != Tree {
 				continue
 			}
 
 			var tl = Coord{x, y}
+			// fmt.Printf("tl: %s\n", tl)
 			var tr = nextInRow(grid, Coord{x, y})
+			// fmt.Printf("tr: %s\n", tr)
 			var bl = nextInColumn(grid, Coord{x, y})
-			var br = nextInColumn(grid, Coord{bl.X, y})
-
-			fmt.Printf("%s %s\n%s %s\n\n", tl, tr, bl, br)
+			// fmt.Printf("bl: %s\n", bl)
+			var br = nextInColumn(grid, Coord{x, tr.Y})
+			// fmt.Printf("br: %s\n\n", br)
 
 			if !(tr.isValid() && bl.isValid() && br.isValid()) {
 				continue
 			}
 
 			squares += 1
+			fmt.Printf("%s|%s\n%s|%s\n\n", tl, tr, bl, br)
 		}
 	}
 
