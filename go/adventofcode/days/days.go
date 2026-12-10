@@ -1,5 +1,6 @@
 package days
 
 import (
-	_ "leetcode_submissions/adventofcode/template"
+	_ "leetcode_submissions/adventofcode/day3"
+	// _ "leetcode_submissions/adventofcode/template"
 )

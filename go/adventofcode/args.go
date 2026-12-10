@@ -20,8 +20,8 @@ func runEntries(entries []Entry, parts ...Part) {
 }
 
 func ParseArgs(args []string) {
-	fmt.Printf("Args: %v\n", args)
-	fmt.Printf("Entries: %v\n", Entries)
+	// fmt.Printf("Args: %v\n", args)
+	// fmt.Printf("Entries: %v\n", Entries)
 	// fmt.Printf("Entry: %v\n", Entries[0].Test(P1))
 
 	var solveFlag = slices.Index(args, "--solve")
