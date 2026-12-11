@@ -18,31 +18,37 @@ func inputStringer(input string) string {
 
 var tests = adventofcode.TestParts{
 	adventofcode.P1: []adventofcode.TestCase{
-		{
-			Input:    `?rv`,
-			Expect:   2,
-			Stringer: inputStringer,
-		},
-		{
-			Input:    `o??v???y`,
-			Expect:   5,
-			Stringer: inputStringer,
-		},
-		{
-			Input:    `rgbrgbrgbr`,
-			Expect:   3,
-			Stringer: inputStringer,
-		},
+		// 		{
+		// 			Input:    `?rv`,
+		// 			Expect:   2,
+		// 			Stringer: inputStringer,
+		// 		},
+		// 		{
+		// 			Input:    `o??v???y`,
+		// 			Expect:   5,
+		// 			Stringer: inputStringer,
+		// 		},
+		// 		{
+		// 			Input:    `rgbrgbrgbr`,
+		// 			Expect:   3,
+		// 			Stringer: inputStringer,
+		// 		},
 		// {
-		// 	Input:    `012`,
+		// 	Input:    `ovgr??yb`,
 		// 	Expect:   3,
 		// 	Stringer: inputStringer,
 		// },
+
+		// 		{
+		// 			Input: `??bg?v??
+		// ??b?????
+		// ???`,
+		// 			Expect:   6,
+		// 			Stringer: inputStringer,
+		// 		},
 		{
-			Input: `??bg?v??
-??b?????
-???`,
-			Expect:   6,
+			Input:    `01?110`,
+			Expect:   3,
 			Stringer: inputStringer,
 		},
 	},

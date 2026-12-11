@@ -1,6 +1,8 @@
 package p1
 
 import (
+	"fmt"
+	"slices"
 	"strings"
 	"time"
 )
@@ -16,6 +18,18 @@ func (this Sequence) colors() Sequence {
 
 	for _, char := range this {
 		if char != BLANK {
+			seq = append(seq, char)
+		}
+	}
+
+	return seq
+}
+
+func (this Sequence) removeDuplicates() Sequence {
+	var seq = make(Sequence, 0)
+
+	for _, char := range this {
+		if !slices.Contains(seq, char) {
 			seq = append(seq, char)
 		}
 	}
@@ -45,34 +59,39 @@ func (this Sequence) test(pattern Sequence) bool {
 }
 
 func generate(seq Sequence) Sequence {
-	var noBlanks = seq.colors()
-	var pattern = Sequence{noBlanks[0]}
-	var slot = []int{0}
-	var pos = 0
+	var cols = seq.colors().removeDuplicates()
+	var pattern = seq.colors().removeDuplicates()
+	var slot = make([]int, len(pattern))
+	for i := range pattern {
+		slot[i] = i
+	}
 
 	for !seq.test(pattern) {
-		// time.Sleep(time.Millisecond * 1)
+		time.Sleep(time.Millisecond * 100)
 		if len(pattern) >= len(seq) {
-			break
+			// if len(pattern) >= len(noBlanks)+1 {
+			return pattern
 		}
 
-		slot[pos] += 1
+		fmt.Printf("slots: %v\n", slot)
 
-		if slot[pos] >= len(noBlanks) {
-			slot[pos] = 0
-			pattern[pos] = noBlanks[slot[pos]]
-			pos += 1
-
-			if pos >= len(pattern) {
+		for pos := 0; pos <= len(slot); pos++ {
+			if pos == len(slot) {
 				slot = append(slot, 0)
-				pattern = append(pattern, noBlanks[0])
-				pos = 0
+				pattern = append(pattern, cols[slot[pos]])
+				break
 			}
-			continue
-		}
 
-		pattern[pos] = noBlanks[slot[pos]]
-		pos = 0
+			slot[pos] += 1
+
+			if slot[pos] < len(cols) {
+				pattern[pos] = cols[slot[pos]]
+				break
+			}
+
+			slot[pos] = 0
+			pattern[pos] = cols[slot[pos]]
+		}
 	}
 
 	return pattern
@@ -92,7 +111,7 @@ func Solve(input string) int {
 		var pat = generate([]rune(line))
 		total += len(pat)
 
-		time.Sleep(time.Millisecond * 10)
+		// time.Sleep(time.Millisecond * 10)
 	}
 
 	return total
