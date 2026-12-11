@@ -123,11 +123,11 @@ var tests = adventofcode.TestParts{
 		// 	Expect:   2,
 		// 	Stringer: inputStringer,
 		// },
-		{
-			Input:    `o??v???y`,
-			Expect:   5,
-			Stringer: inputStringer,
-		},
+		// {
+		// 	Input:    `o??v???y`,
+		// 	Expect:   5,
+		// 	Stringer: inputStringer,
+		// },
 		// {
 		// 	Input:    `rgbrgbrgbr`,
 		// 	Expect:   3,
@@ -146,11 +146,11 @@ var tests = adventofcode.TestParts{
 		// 			Expect:   6,
 		// 			Stringer: inputStringer,
 		// 		},
-		// {
-		// 	Input:    `01?110`,
-		// 	Expect:   3,
-		// 	Stringer: inputStringer,
-		// },
+		{
+			Input:    `01?110`,
+			Expect:   3,
+			Stringer: inputStringer,
+		},
 		// {
 		// 	Input:  data,
 		// 	Expect: 7000,

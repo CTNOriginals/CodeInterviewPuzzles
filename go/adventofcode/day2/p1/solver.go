@@ -1,7 +1,5 @@
 package p1
 
-import "fmt"
-
 type Waypoint int
 
 const (
@@ -47,7 +45,7 @@ func solver(sequence string) int {
 		var to = chars[char]
 
 		total += from.distance(to)
-		fmt.Printf("%s:%d -> %s:%d = %d\n", string(prev), int(from), string(char), int(to), from.distance(to))
+		// fmt.Printf("%s:%d -> %s:%d = %d\n", string(prev), int(from), string(char), int(to), from.distance(to))
 	}
 
 	return total

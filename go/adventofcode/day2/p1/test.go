@@ -17,22 +17,22 @@ type testCase struct {
 }
 
 var tests []testCase = []testCase{
-	{
-		Input:  "roygbv",
-		Expect: 11,
-	},
-	{
-		Input:  "vbgyor",
-		Expect: 30,
-	},
-	{
-		Input:  "vvvvvv",
-		Expect: 35,
-	},
 	// {
-	// 	Input:  advantofcode.ColorDistance,
-	// 	Expect: 418,
+	// 	Input:  "roygbv",
+	// 	Expect: 11,
 	// },
+	// {
+	// 	Input:  "vbgyor",
+	// 	Expect: 30,
+	// },
+	// {
+	// 	Input:  "vvvvvv",
+	// 	Expect: 35,
+	// },
+	{
+		Input:  data,
+		Expect: 418,
+	},
 }
 
 func Test() {
