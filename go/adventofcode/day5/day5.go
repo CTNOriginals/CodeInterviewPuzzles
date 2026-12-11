@@ -1,3 +1,14 @@
+/*
+Input: a single list of buttons, each written in square brackets and separated by spaces.
+
+Start: The display shows 0. The number 0 counts as reachable with zero presses.
+
+Goal: Find every distinct number reachable using at most three button presses in total,
+then sum them. Each value counts once, and you can press the same button more than once.
+
+Example: the input is [9] [*9] [/2] [1->9] [oct] [bksp].
+It reaches 22 distinct numbers, from 0 up to 999, and their sum is 4268.
+*/
 package day5
 
 import (
