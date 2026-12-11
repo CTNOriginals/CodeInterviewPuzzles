@@ -123,11 +123,11 @@ var tests = adventofcode.TestParts{
 		// 	Expect:   2,
 		// 	Stringer: inputStringer,
 		// },
-		// {
-		// 	Input:    `o??v???y`,
-		// 	Expect:   5,
-		// 	Stringer: inputStringer,
-		// },
+		{
+			Input:    `o??v???y`,
+			Expect:   5,
+			Stringer: inputStringer,
+		},
 		// {
 		// 	Input:    `rgbrgbrgbr`,
 		// 	Expect:   3,
@@ -147,10 +147,27 @@ var tests = adventofcode.TestParts{
 		// 			Stringer: inputStringer,
 		// 		},
 		// {
-		// 	Input:    `01??10`,
+		// 	Input:    `01?110`,
 		// 	Expect:   3,
 		// 	Stringer: inputStringer,
 		// },
+		// {
+		// 	Input:  data,
+		// 	Expect: 7000,
+		// 	Stringer: func(input adventofcode.Input) string {
+		// 		// return strings.Join(strings.Split(string(input), "\n"), " -- ")
+		// 		return ""
+		// 	},
+		// },
+	}, edgecases...),
+	adventofcode.P2: []adventofcode.TestCase{
+		// 		{
+		// 			Input: `v
+		// rgbrgbr
+		// o??v???y`,
+		// 			Expect:   1,
+		// 			Stringer: inputStringer,
+		// 		},
 		{
 			Input:  data,
 			Expect: 7000,
@@ -158,12 +175,6 @@ var tests = adventofcode.TestParts{
 				// return strings.Join(strings.Split(string(input), "\n"), " -- ")
 				return ""
 			},
-		},
-	}, edgecases...),
-	adventofcode.P2: []adventofcode.TestCase{
-		{
-			Input:  "",
-			Expect: 0,
 		},
 	},
 }

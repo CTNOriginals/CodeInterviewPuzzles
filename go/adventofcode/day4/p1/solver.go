@@ -1,6 +1,7 @@
 package p1
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 )
@@ -19,20 +20,6 @@ const (
 
 type Validation []State
 
-func (this Validation) asBool() []bool {
-	var states = make([]bool, len(this))
-
-	for i, state := range this {
-		if state == Invalid {
-			states[i] = false
-		} else {
-			states[i] = true
-		}
-	}
-
-	return states
-}
-
 func (this Validation) state() bool {
 	return !slices.Contains(this, Invalid)
 }
@@ -49,7 +36,7 @@ func (this Validation) setAll(val State) Validation {
 
 type Sequence []rune
 
-func (this Sequence) colors() Sequence {
+func (this Sequence) Colors() Sequence {
 	var seq = make(Sequence, 0)
 
 	for _, char := range this {
@@ -76,7 +63,7 @@ func (this Sequence) removeDuplicates() Sequence {
 func (this Sequence) validate(pattern Sequence) Validation {
 	var valid = make(Validation, len(pattern))
 
-	if len(this.colors()) == 0 {
+	if len(this.Colors()) == 0 {
 		return valid.setAll(Valid)
 	}
 
@@ -104,8 +91,8 @@ func (this Sequence) validate(pattern Sequence) Validation {
 	return valid
 }
 
-func Generate(seq Sequence) Sequence {
-	var cols = seq.colors().removeDuplicates()
+func (this Sequence) Generate() Sequence {
+	var cols = this.Colors().removeDuplicates()
 	// var pattern = Sequence{cols[0]}
 	// var slot = []int{0}
 
@@ -121,15 +108,15 @@ func Generate(seq Sequence) Sequence {
 
 	for ; !valid.state(); cycles++ {
 		// time.Sleep(time.Millisecond * 10)
-		valid = seq.validate(pattern)
+		valid = this.validate(pattern)
 		if valid.state() {
 			break
 		}
 		// fmt.Printf("valid: %v = %t\n", valid, valid.state())
 		// fmt.Printf("slots: %v\n", slot)
-		// printCompare(seq, pattern)
+		printCompare(this, pattern)
 
-		if len(pattern) >= len(seq) {
+		if len(pattern) >= len(this) {
 			// if len(pattern) >= len(noBlanks)+1 {
 			break
 		}
@@ -157,8 +144,8 @@ func Generate(seq Sequence) Sequence {
 		}
 	}
 
-	// fmt.Printf("Pattern found in %d cycles:\n", cycles)
-	// printCompare(seq, pattern)
+	fmt.Printf("Pattern found in %d cycles:\n", cycles)
+	printCompare(this, pattern)
 
 	return pattern
 }
@@ -169,12 +156,12 @@ func Solve(input string) int {
 
 	for _, line := range lines {
 		var seq = Sequence(line)
-		if len(seq.colors()) < 2 {
+		if len(seq.Colors()) < 2 {
 			total += 1
 			continue
 		}
 
-		var pat = Generate(seq)
+		var pat = seq.Generate()
 		total += len(pat)
 
 		// time.Sleep(time.Millisecond * 10)

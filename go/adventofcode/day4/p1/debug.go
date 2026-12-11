@@ -55,4 +55,8 @@ func printCompare(this Sequence, pattern Sequence) {
 		pat.String(),
 		seq.String(),
 	)
+	// fmt.Printf(
+	// 	"%s",
+	// 	pat.String(),
+	// )
 }
