@@ -11,6 +11,44 @@ const BLANK rune = '?'
 
 var colors = []rune{'r', 'o', 'y', 'g', 'b', 'v'}
 
+type State int
+
+const (
+	Invalid State = iota - 1
+	Either
+	Valid
+)
+
+type Validation []State
+
+func (this Validation) asBool() []bool {
+	var states = make([]bool, len(this))
+
+	for i, state := range this {
+		if state == Invalid {
+			states[i] = false
+		} else {
+			states[i] = true
+		}
+	}
+
+	return states
+}
+
+func (this Validation) state() bool {
+	return !slices.Contains(this, Invalid)
+}
+
+func (this Validation) setAll(val State) Validation {
+	var valid = make(Validation, len(this))
+
+	for i := range this {
+		valid[i] = val
+	}
+
+	return valid
+}
+
 type Sequence []rune
 
 func (this Sequence) colors() Sequence {
@@ -37,25 +75,40 @@ func (this Sequence) removeDuplicates() Sequence {
 	return seq
 }
 
-func (this Sequence) test(pattern Sequence) bool {
-	if len(this.colors()) == 0 {
-		return true
-	}
+func (this Sequence) validate(pattern Sequence) Validation {
+	var valid = make(Validation, len(pattern))
 
-	printCompare(this, pattern)
+	if len(this.colors()) == 0 {
+		return valid.setAll(Valid)
+	}
 
 	for i, char := range this {
-		if char == BLANK {
+		var mod = i % (len(pattern))
+
+		if valid[mod] == Invalid {
 			continue
 		}
-		var pat = pattern[i%(len(pattern))]
 
-		if char != pat {
-			return false
+		if char == BLANK {
+			valid[mod] = Either
+			continue
+		}
+
+		var pat = pattern[mod]
+
+		if char == pat {
+			valid[mod] = Valid
+		} else {
+			valid[mod] = Invalid
 		}
 	}
 
-	return true
+	return valid
+}
+
+func (this Sequence) test(pattern Sequence) bool {
+	var valid = this.validate(pattern)
+	return valid.state()
 }
 
 func generate(seq Sequence) Sequence {
@@ -66,14 +119,19 @@ func generate(seq Sequence) Sequence {
 		slot[i] = i
 	}
 
-	for !seq.test(pattern) {
+	var valid = Validation{Invalid}
+
+	for !valid.state() {
 		time.Sleep(time.Millisecond * 100)
-		if len(pattern) >= len(seq) {
+		valid = seq.validate(pattern)
+		fmt.Printf("valid: %v = %t\n", valid, valid.state())
+		fmt.Printf("slots: %v\n", slot)
+		printCompare(seq, pattern)
+
+		if len(pattern) > len(seq) {
 			// if len(pattern) >= len(noBlanks)+1 {
 			return pattern
 		}
-
-		fmt.Printf("slots: %v\n", slot)
 
 		for pos := 0; pos <= len(slot); pos++ {
 			if pos == len(slot) {

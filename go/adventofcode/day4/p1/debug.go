@@ -15,6 +15,8 @@ func printCompare(this Sequence, pattern Sequence) {
 	var seq strings.Builder
 	var pat strings.Builder
 
+	var valid = this.validate(pattern)
+
 	for i, sc := range this {
 		var patI = i % len(pattern)
 		var pc = pattern[patI]
@@ -27,7 +29,14 @@ func printCompare(this Sequence, pattern Sequence) {
 
 		switch sc {
 		case pc:
-			pat.WriteString(colorizer.Green(string(pc)))
+			var str = colorizer.Green(string(pc))
+			if valid[i%len(pattern)] == Valid {
+				if i < len(pattern) {
+					str = colorizer.Bold(colorizer.Underline(str))
+				}
+				str = colorizer.Green(str)
+			}
+			pat.WriteString(str)
 		case BLANK:
 			pat.WriteString(colorizer.Dim(colorizer.Green(string(pc))))
 		default:

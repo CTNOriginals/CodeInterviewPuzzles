@@ -47,7 +47,7 @@ var tests = adventofcode.TestParts{
 		// 			Stringer: inputStringer,
 		// 		},
 		{
-			Input:    `01?110`,
+			Input:    `011?01`,
 			Expect:   3,
 			Stringer: inputStringer,
 		},
