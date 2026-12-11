@@ -29,11 +29,7 @@ func printCompare(this Sequence, pattern Sequence) {
 		case pc:
 			pat.WriteString(colorizer.Green(string(pc)))
 		case BLANK:
-			if i < len(pattern) {
-				pat.WriteRune(pc)
-			} else {
-				pat.WriteString(colorizer.Dim(string(pc)))
-			}
+			pat.WriteString(colorizer.Dim(colorizer.Green(string(pc))))
 		default:
 			pat.WriteString(colorizer.Red(string(pc)))
 		}
@@ -46,9 +42,8 @@ func printCompare(this Sequence, pattern Sequence) {
 	}
 
 	fmt.Printf(
-		"%s\n%s = %t\n\n",
+		"%s\n%s\n\n",
 		pat.String(),
 		seq.String(),
-		this.test(pattern),
 	)
 }

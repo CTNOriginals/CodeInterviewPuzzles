@@ -27,6 +27,8 @@ func (this Sequence) test(pattern Sequence) bool {
 		return true
 	}
 
+	printCompare(this, pattern)
+
 	for i, char := range this {
 		if char == BLANK {
 			continue
@@ -42,10 +44,8 @@ func (this Sequence) test(pattern Sequence) bool {
 }
 
 func generate(seq Sequence) Sequence {
-	var colors = seq.colors()
-	seq.test(colors)
-
-	printCompare(seq, colors)
+	var noBlanks = seq.colors()
+	seq.test(noBlanks)
 
 	return seq.colors()
 }
