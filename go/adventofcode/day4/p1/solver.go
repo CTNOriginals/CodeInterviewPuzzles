@@ -1,10 +1,8 @@
 package p1
 
 import (
-	"fmt"
 	"slices"
 	"strings"
-	"time"
 )
 
 const BLANK rune = '?'
@@ -106,31 +104,34 @@ func (this Sequence) validate(pattern Sequence) Validation {
 	return valid
 }
 
-func (this Sequence) test(pattern Sequence) bool {
-	var valid = this.validate(pattern)
-	return valid.state()
-}
-
-func generate(seq Sequence) Sequence {
+func Generate(seq Sequence) Sequence {
 	var cols = seq.colors().removeDuplicates()
-	var pattern = seq.colors().removeDuplicates()
-	var slot = make([]int, len(pattern))
-	for i := range pattern {
-		slot[i] = i
+	// var pattern = Sequence{cols[0]}
+	// var slot = []int{0}
+
+	var pattern = make(Sequence, len(cols))
+	var slot = make([]int, len(cols))
+	for i := range cols {
+		slot[i] = 0
+		pattern[i] = cols[0]
 	}
 
 	var valid = Validation{Invalid}
+	var cycles = 0
 
-	for !valid.state() {
-		time.Sleep(time.Millisecond * 100)
+	for ; !valid.state(); cycles++ {
+		// time.Sleep(time.Millisecond * 10)
 		valid = seq.validate(pattern)
-		fmt.Printf("valid: %v = %t\n", valid, valid.state())
-		fmt.Printf("slots: %v\n", slot)
-		printCompare(seq, pattern)
+		if valid.state() {
+			break
+		}
+		// fmt.Printf("valid: %v = %t\n", valid, valid.state())
+		// fmt.Printf("slots: %v\n", slot)
+		// printCompare(seq, pattern)
 
-		if len(pattern) > len(seq) {
+		if len(pattern) >= len(seq) {
 			// if len(pattern) >= len(noBlanks)+1 {
-			return pattern
+			break
 		}
 
 		for pos := 0; pos <= len(slot); pos++ {
@@ -138,6 +139,10 @@ func generate(seq Sequence) Sequence {
 				slot = append(slot, 0)
 				pattern = append(pattern, cols[slot[pos]])
 				break
+			}
+
+			if valid[pos] == Valid {
+				continue
 			}
 
 			slot[pos] += 1
@@ -151,6 +156,9 @@ func generate(seq Sequence) Sequence {
 			pattern[pos] = cols[slot[pos]]
 		}
 	}
+
+	// fmt.Printf("Pattern found in %d cycles:\n", cycles)
+	// printCompare(seq, pattern)
 
 	return pattern
 }
@@ -166,7 +174,7 @@ func Solve(input string) int {
 			continue
 		}
 
-		var pat = generate([]rune(line))
+		var pat = Generate(seq)
 		total += len(pat)
 
 		// time.Sleep(time.Millisecond * 10)
