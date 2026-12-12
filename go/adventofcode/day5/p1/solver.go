@@ -11,10 +11,10 @@ func Solve(input string) int {
 	input = strings.ReplaceAll(input, "[", "")
 	input = strings.ReplaceAll(input, "]", "")
 
-	var buttons = strings.Split(input, " ")
-	var instructions = make([]Instruction, len(buttons))
+	var parts = strings.Split(input, " ")
+	var buttons = make(Buttons, len(parts))
 
-	for _, but := range buttons {
+	for i, but := range parts {
 		var op Operation = ADD
 
 		switch {
@@ -32,8 +32,12 @@ func Solve(input string) int {
 
 		var instr = NewInstruction(op, but)
 		fmt.Printf("%v\n", instr)
-		instructions = append(instructions, instr)
+		buttons[i] = instr
 	}
 
-	return 0
+	var comb = buttons.Combinations()
+
+	fmt.Printf("\n%s\n", comb)
+
+	return len(comb)
 }

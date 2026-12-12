@@ -36,18 +36,26 @@ func NewInstruction(op Operation, button string) Instruction {
 			continue
 		}
 
-		var field = &instruction.A
-		if i > 0 {
-			field = &instruction.B
-		}
-
-		var err error
-		*field, err = strconv.Atoi(val)
+		var num, err = strconv.Atoi(val)
 
 		if err != nil {
 			panic(fmt.Errorf("Unable to convert string to number\n%v", err))
 		}
+
+		if i == 0 {
+			instruction.A = num
+		} else {
+			instruction.B = num
+		}
 	}
 
 	return instruction
+}
+
+func (this Instruction) String() string {
+	if this.B > 0 {
+		return fmt.Sprintf("%s(%d,%d)", this.Op, this.A, this.B)
+	}
+
+	return fmt.Sprintf("%s(%d)", this.Op, this.A)
 }
