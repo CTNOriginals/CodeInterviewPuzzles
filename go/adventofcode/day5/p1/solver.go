@@ -14,8 +14,7 @@ func Solve(input string) int {
 	var buttons = strings.Split(input, " ")
 	var instructions = make([]Instruction, len(buttons))
 
-	for i, but := range buttons {
-
+	for _, but := range buttons {
 		var op Operation = ADD
 
 		switch {
@@ -32,7 +31,7 @@ func Solve(input string) int {
 		}
 
 		var instr = NewInstruction(op, but)
-		fmt.Printf("%d: %s\n%v\n", i, but, instr)
+		fmt.Printf("%v\n", instr)
 		instructions = append(instructions, instr)
 	}
 
