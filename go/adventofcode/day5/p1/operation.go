@@ -1,5 +1,9 @@
 package p1
 
+import (
+	"codeberg.org/CTNOriginals/colorizer/ansicodes"
+)
+
 type Operation int
 
 const (
@@ -11,7 +15,7 @@ const (
 	DEL
 )
 
-func (this Operation) String() string {
+func (this Operation) name() string {
 	return []string{
 		"ADD",
 		"MUL",
@@ -20,4 +24,17 @@ func (this Operation) String() string {
 		"OCT",
 		"DEL",
 	}[this]
+}
+
+func (this Operation) String() string {
+	var colors = []ansicodes.EColors{
+		ansicodes.ColorGreen,
+		ansicodes.ColorBlue,
+		ansicodes.ColorCyan,
+		ansicodes.ColorYellow,
+		ansicodes.ColorMagenta,
+		ansicodes.ColorRed,
+	}
+
+	return colors[this].Wrap(this.name())
 }
