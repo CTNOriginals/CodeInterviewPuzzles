@@ -35,6 +35,7 @@ func Solve(input string) int {
 	// fmt.Printf("\n%s\n", combos)
 
 	var numbers = make(map[int]Buttons)
+	var sum = 0
 
 	for _, buttons := range combos {
 		var display = Display(0)
@@ -43,8 +44,12 @@ func Solve(input string) int {
 		}
 
 		fmt.Printf("%d: %s\n", display, buttons)
-		numbers[int(display)] = buttons
+
+		if _, exists := numbers[int(display)]; !exists {
+			sum += int(display)
+			numbers[int(display)] = buttons
+		}
 	}
 
-	return len(numbers)
+	return sum
 }
