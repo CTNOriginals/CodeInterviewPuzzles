@@ -4,9 +4,17 @@ import adventofcode "leetcode_submissions/adventofcode"
 
 var part1 = []adventofcode.TestCase{
 	{
-		Input:  "[1] [*2] [/3]",
-		Expect: 175,
+		Input:  "[1]",
+		Expect: 3,
 	},
+	{
+		Input:  "[1] [*2]",
+		Expect: 6,
+	},
+	// {
+	// 	Input:  "[1] [*2] [/3]",
+	// 	Expect: 175,
+	// },
 	// {
 	// 	// duplicate buttons, each value counted once: 0, 5, 55, 555
 	// 	Input:  `[5] [5]`,

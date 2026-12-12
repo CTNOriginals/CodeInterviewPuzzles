@@ -29,7 +29,7 @@ func Solve(input string) int {
 		}
 
 		var instr = NewInstruction(op, but)
-		fmt.Printf("%v\n", instr)
+		// fmt.Printf("%v\n", instr)
 		buttons[i] = instr
 	}
 
