@@ -4,14 +4,14 @@ import adventofcode "leetcode_submissions/adventofcode"
 
 var part1 = []adventofcode.TestCase{
 	{
-		// no button can get the display away from 0
-		Input:  `[bksp] [/3] [*5] [oct]`,
-		Expect: 0,
-	},
-	{
 		// duplicate buttons, each value counted once: 0, 5, 55, 555
 		Input:  `[5] [5]`,
 		Expect: 615,
+	},
+	{
+		// no button can get the display away from 0
+		Input:  `[bksp] [/3] [*5] [oct]`,
+		Expect: 0,
 	},
 	{
 		// replacing digits works on the starting 0: 0, 8, 24, 72
