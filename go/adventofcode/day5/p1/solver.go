@@ -5,8 +5,6 @@ import (
 	"strings"
 )
 
-type Display int
-
 func Solve(input string) int {
 	input = strings.ReplaceAll(input, "[", "")
 	input = strings.ReplaceAll(input, "]", "")
