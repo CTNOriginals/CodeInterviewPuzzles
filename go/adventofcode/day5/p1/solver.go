@@ -28,14 +28,23 @@ func Solve(input string) int {
 			op = REP
 		}
 
-		var instr = NewInstruction(op, but)
-		// fmt.Printf("%v\n", instr)
-		buttons[i] = instr
+		buttons[i] = NewInstruction(op, but)
 	}
 
-	var comb = buttons.Combinations()
+	var combos = buttons.Combinations()
+	// fmt.Printf("\n%s\n", combos)
 
-	fmt.Printf("\n%s\n", comb)
+	var numbers = make(map[int]Buttons)
 
-	return len(comb)
+	for _, buttons := range combos {
+		var display = Display(0)
+		for _, inst := range buttons {
+			display.Execute(inst)
+		}
+
+		fmt.Printf("%d: %s\n", display, buttons)
+		numbers[int(display)] = buttons
+	}
+
+	return len(numbers)
 }
