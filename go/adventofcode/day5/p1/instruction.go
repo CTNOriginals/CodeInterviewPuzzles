@@ -53,9 +53,12 @@ func NewInstruction(op Operation, button string) Instruction {
 }
 
 func (this Instruction) String() string {
-	if this.B > 0 {
-		return fmt.Sprintf("%s(%d,%d)", this.Op, this.A, this.B)
+	switch this.Op {
+	case REP:
+		return fmt.Sprintf("%d%s%d", this.A, this.Op, this.B)
+	case DEL, OCT:
+		return fmt.Sprintf(" %s ", this.Op)
 	}
 
-	return fmt.Sprintf("%s(%d)", this.Op, this.A)
+	return fmt.Sprintf(" %s%d", this.Op, this.A)
 }
